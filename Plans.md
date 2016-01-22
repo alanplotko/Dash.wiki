@@ -1,5 +1,3 @@
-# Plans
-
 There are various sites Dash could potentially connect with, such as Google+, Facebook, Twitter, and Reddit. There needs to be a central account in the database that is connected with all of these sites. For instance, the user logs into Dash. They have no connected accounts. I can have options for displaying the weather, time, and so on. I can use the GitHub API to pull in latest commits or updates, so that users can "subscribe" to latest developments in Dash. These "basic modules" are defaults that the user can opt in to see aside from their content.
 
 The user then decides to connect with Facebook. Each site will have their own series of pages for setting up and modifying what information Dash can pull and display. For every site that the user connects with, Dash will undergo the authentication process and pull the information.
