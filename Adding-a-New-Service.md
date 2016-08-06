@@ -66,3 +66,7 @@ In `Dash/views`, you'll find various views, some with [Service Name] as a prefix
 ## Finalizing Service Inclusion
 
 To finalize incorporating the new service into Dash, require all of the routes in the app. It will probably look something like this: `require('./routes/services/[Service Name]')(app, passport, isLoggedIn);`
+
+## Adding Tests
+
+All service methods need tests. Any new methods you introduce need tests. Run `npm test` to see test coverage and use the generated coverage report to help find what your current tests aren't covering.
