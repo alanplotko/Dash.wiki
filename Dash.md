@@ -1,1 +1,1 @@
-Welcome to the Dash wiki! More information regarding setup and plans may be moved here in the future.
+Welcome to the Dash wiki! Here you will find development guides and plans.
