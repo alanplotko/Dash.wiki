@@ -1,5 +1,3 @@
-# Adding a New Service
-
 Adding a new service means allowing users to obtain updates for and search across that service. This guide will give you some insight on what there is to configure and develop for a new service.
 
 Note, your service will need a meaningful name for referencing across Dash. Be consistent. If you decide on "reddit" for a Reddit service, ensure that same name is used consistently across Dash. It may be all uppercase in some files or lowercase in others, but the name itself should not change.
