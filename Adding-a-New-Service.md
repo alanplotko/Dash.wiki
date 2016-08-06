@@ -26,3 +26,29 @@ Each service may have particular scopes for obtaining information. `Dash/config/
 - the method to call when saving into MongoDB
 
 If your service has a similar format, use `service-routes` to help in building your common routes.
+
+## Updating the user model
+
+The user model in `Dash/models/user.js` needs an update to incorporate the new service. Follow the format of existing services where you have a lowercase key using the service name of your choosing with the following fixed values:
+
+- acceptUpdates
+- profileId
+- accessToken
+- refreshToken (if available)
+
+You'll also need custom fields for the information sources you allow the user to get updates from.
+
+## Adding service methods
+
+In `Dash/models/services`, you have two files in addition to existing services: `common.js` and `handlers.js`. Use `common.js` to iterate across common methods if your service uses similar methods. Use `handlers.js` to add common methods that get invoked throughout your service. Exclusive service methods go into `[Service Name].js` in the same folder.
+
+Common service methods that should be implemented:
+
+- `add[Service Name]`
+    - This method is invoked when the user connects to the service, ensuring the service is not already set up.
+- `remove[Service Name]`
+    - This method is invokved when the user disconnects from the service, ensuring the service is not already disconnected. It deauthorizes the app from Dash and deletes associated service information from the user information stored in MongoDB such that it is not possible to tell that the user ever connected to the service in the past.
+- `get[Service Name]Content`
+   - This method is invoked recursively to fetch the available content across multiple pages under the selected information source for which the user can configure what parts they want to get updates for (e.g. for YouTube, the user can get updates for subscriptions' videos, and this method would get the user's available subscriptions for which they can select the ones they want updates for).
+- `setUp[Service Name][Content Name]`
+    - This method is invoked to set up the page for where they can select the parts they want updates for (e.g. for YouTube, the user can get updates for subscriptions' videos, and this method would pull the subscriptions to show to the user for selection. This method calls `get[Service Name]Content` and will get the entirety of the content to show the user for selection.
